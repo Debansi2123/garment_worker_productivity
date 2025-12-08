@@ -1,13 +1,17 @@
-import os
+from pathlib import Path
 from src.ingestion import load_data
 from src.preprocess import clean_data
 from src.regression import train_and_evaluate, save_model
 
+
 def main():
-    file_path = "data/garments_worker_productivity.csv"
+    project_root = Path(__file__).resolve().parent.parent
+    file_path = project_root / "data" / "garments_worker_productivity.csv"
     
     print(" Loading data...")
+    print("Using file path:", file_path)
     df = load_data(file_path)
+    
     print(f" Data loaded: {df.shape}")
     
     print("\n Cleaning data...")
